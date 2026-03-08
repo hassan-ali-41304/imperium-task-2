@@ -1,0 +1,18 @@
+MATCH (n) RETURN n
+
+CALL db.labels()
+
+MATCH ()-[r]->()
+RETURN r
+
+MATCH (u:User)-[a:ASKED]->(p:Prompt)-[g:GENERATED]->(r:Response)
+RETURN u,a,p,g,r
+
+MATCH (u:User)-[:ASKED]->(p:Prompt)-[:GENERATED]->(r:Response)
+RETURN u.name, p.text, r.text
+
+MATCH (r:Response)
+RETURN r.text, r.latency
+
+MATCH (n)
+RETURN count(n)

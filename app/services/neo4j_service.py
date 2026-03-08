@@ -7,6 +7,8 @@ class GraphService:
 
         query = """
         MERGE (u:User {name: $user})
+        ON CREATE SET u.id = randomUUID()
+
         CREATE (p:Prompt {text: $prompt})
         CREATE (r:Response {text: $response, latency: $latency})
 
